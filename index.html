@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Psychology Notes: Method of Equal-Appearing Intervals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Using Inter for body and Lora for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <style>
+        /* Animation CSS - Faster Duration */
+        .fade-element {
+          opacity: 0;
+          transform: translateY(20px); 
+          transition: opacity 0.3s ease-out, transform 0.3s ease-out; 
+          will-change: opacity, transform; 
+        }
+        .fade-element.visible {
+          opacity: 1;
+          transform: translateY(0); 
+        }
+        /* END Animation CSS */
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FFF8F0; /* Warm Beige background */
+            color: #5D4037; /* Warm dark brown text */
+            overflow-x: hidden; 
+        }
+        .font-serif {
+            font-family: 'Lora', serif;
+        }
+        
+        /* --- Warm Mid-Tone Palette Definitions --- */
+        :root {
+             --bg-main: #FFF8F0;
+             --text-main: #5D4037;
+             --primary: #E07A5F; /* Terracotta */
+             --secondary: #F28C8C; /* Coral */
+             --accent: #F4A261; /* Amber */
+             --muted: #D89778; /* Clay */
+             --light-bg: #F5EBE0; /* Warm Beige Light */
+             --white-ish: #FDFBF5; 
+             --warning-bg: #FFF1F0; /* Light Coral for Warnings */
+             --warning-border: #F28C8C; /* Coral border */
+             --success: #A3D979; /* Soft Green */
+             --neutral-grey: #A0AEC0; /* Cool Grey for Neutral */
+             --rose: #D98B96; /* Rose */
+        }
+
+        .text-primary { color: var(--primary); }
+        .bg-primary { background-color: var(--primary); }
+        .border-primary { border-color: var(--primary); }
+
+        .text-secondary { color: var(--secondary); }
+        .bg-secondary { background-color: var(--secondary); }
+        .border-secondary { border-color: var(--secondary); }
+        
+        .text-accent { color: var(--accent); }
+        .bg-accent { background-color: var(--accent); }
+        .border-accent { border-color: var(--accent); }
+
+        .text-muted { color: var(--muted); }
+        .bg-muted { background-color: var(--muted); }
+        .border-muted { border-color: var(--muted); }
+
+        .bg-light { background-color: var(--light-bg); }
+        .text-white-ish { color: var(--white-ish); }
+        .bg-warning { background-color: var(--warning-bg); }
+        .border-warning { border-color: var(--warning-border); }
+        .text-success { color: var(--success); }
+        .text-neutral-grey { color: var(--neutral-grey); }
+        .text-rose { color: var(--rose); }
+
+
+        /* Updated Gradient Text: Terracotta to Amber */
+        .gradient-text {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .blob {
+            position: absolute; border-radius: 50%;
+            filter: blur(100px); opacity: 0.15; z-index: -1;
+        }
+
+        /* --- CSS for Embedded Video --- */
+        .video-wrapper {
+          position: relative; text-align: center; margin: 40px auto; 
+          width: 100%; max-width: 900px; border-radius: 16px; 
+          overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.15); 
+        }
+        .infographic-video { width: 100%; height: auto; display: block; border: none; outline: none; }
+        .play-overlay {
+            position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+            background-color: rgba(0, 0, 0, 0.3); cursor: pointer; opacity: 1;
+            transition: opacity 0.3s ease-out; 
+        }
+        .play-overlay.hidden { opacity: 0; pointer-events: none; }
+        .play-icon { width: 80px; height: 80px; color: rgba(255, 255, 255, 0.85); transition: transform 0.2s ease-out; }
+        .play-overlay:hover .play-icon { transform: scale(1.1); }
+        /* --- END Video CSS --- */
+
+        /* --- CSS for Thurstone Scale Example --- */
+        .thurstone-scale-container {
+             background-color: var(--light-bg);
+             padding: 1.5rem; /* p-6 */
+             border-radius: 0.75rem; /* rounded-lg */
+             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); /* shadow-md */
+             margin-top: 2rem; /* mt-8 */
+        }
+         .thurstone-item {
+             display: flex;
+             align-items: center;
+             padding: 0.75rem 0.5rem; /* py-3 px-2 */
+             border-bottom: 1px solid rgba(224, 122, 95, 0.2); /* border-primary/20 */
+             transition: background-color 0.2s ease;
+         }
+         .thurstone-item:last-child { border-bottom: none; }
+         .thurstone-item:hover { background-color: rgba(244, 162, 97, 0.1); /* light accent hover */ }
+
+         .thurstone-item label {
+             cursor: pointer;
+             flex-grow: 1; /* Take remaining space */
+             margin-left: 0.75rem; /* ml-3 */
+             font-size: 0.875rem; /* text-sm */
+             line-height: 1.4;
+         }
+         /* Custom Checkbox Style */
+         .thurstone-item input[type="checkbox"] {
+             appearance: none;
+             width: 20px;
+             height: 20px;
+             border: 2px solid var(--muted); /* Clay border */
+             border-radius: 4px; /* Slightly rounded square */
+             cursor: pointer;
+             transition: background-color 0.18s ease-out, border-color 0.18s ease-out;
+             position: relative; /* For checkmark */
+             flex-shrink: 0; /* Prevent shrinking */
+         }
+         .thurstone-item input[type="checkbox"]:checked {
+             background-color: var(--primary); /* Terracotta background */
+             border-color: var(--primary);
+         }
+         /* Checkmark using pseudo-element */
+         .thurstone-item input[type="checkbox"]::before {
+              content: '✓'; /* Checkmark character */
+              font-size: 14px;
+              font-weight: bold;
+              color: var(--white-ish);
+              position: absolute;
+              top: 50%; left: 50%;
+              transform: translate(-50%, -50%) scale(0); /* Hidden */
+              transition: transform 0.1s ease-out;
+         }
+          .thurstone-item input[type="checkbox"]:checked::before {
+              transform: translate(-50%, -50%) scale(1); /* Show checkmark */
+          }
+         .thurstone-item input[type="checkbox"]:focus-visible {
+              outline: 2px solid var(--accent); /* Amber outline */
+              outline-offset: 2px;
+         }
+        /* --- END Thurstone CSS --- */
+
+        /* --- CSS for Results Panel (Adapted for Thurstone) --- */
+        #thurstone-results-panel {
+            margin-top: 1.5rem; padding: 1.5rem; background-color: #FFFFFF; 
+            border-radius: 0.75rem; box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); 
+            border-top: 4px solid var(--primary); /* Terracotta border */
+            opacity: 0; transform: translateY(20px); 
+            visibility: hidden; overflow: hidden; pointer-events: none;
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out, visibility 0s 0.4s; 
+            will-change: opacity, transform;
+        }
+        #thurstone-results-panel.visible { 
+            opacity: 1; transform: translateY(0); 
+            visibility: visible; pointer-events: auto; 
+            transition: opacity 0.4s ease-out, transform 0.4s ease-out, visibility 0s 0s; 
+        }
+         /* Button styling (using existing class) */
+         .results-button {
+             display: inline-block; margin-top: 1.5rem; padding: 0.75rem 1.5rem; 
+             background-color: var(--primary); /* Terracotta */
+             color: var(--white-ish); font-weight: 600; border-radius: 0.375rem; 
+             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); 
+             cursor: pointer; transition: background-color 0.2s ease, transform 0.12s ease; 
+         }
+         .results-button:hover { background-color: var(--secondary); /* Coral on hover */ }
+         .results-button:active { transform: scale(0.97); } 
+         /* --- END Results CSS --- */
+    </style>
+</head>
+<body class="relative"> 
+    <!-- Background Gradient Blobs -->
+    <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-[-1]">
+        <div class="blob bg-secondary" style="width: 500px; height: 500px; top: -10%; left: -15%;"></div>
+        <div class="blob bg-accent" style="width: 600px; height: 600px; top: 20%; right: -20%;"></div>
+        <div class="blob bg-primary" style="width: 700px; height: 700px; top: 50%; left: -25%;"></div>
+        <div class="blob bg-rose" style="width: 550px; height: 550px; top: 80%; right: -10%;"></div>
+    </div>
+
+    <main class="w-full px-4 py-16 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-4xl mx-auto"> 
+
+            <!-- Question Block -->
+            <section class="mb-20 md:mb-24 fade-element"> 
+                <div class="bg-primary rounded-lg shadow-xl p-8 md:p-10 text-white-ish relative overflow-hidden">
+                     <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff30_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6 font-serif relative z-10">Question:</h2>
+                    <div class="space-y-4 font-serif text-lg italic relative z-10">
+                        <p>1. Explain the Method of Equal Appearing Intervals.</p>
+                        <ul class="list-outside list-disc pl-6 space-y-2">
+                            <li>a) Outline the steps involved in constructing a scale using this method.</li>
+                            <li>b) Discuss its assumptions and major advantages.</li>
+                            <li>c) Critically evaluate its limitations with suitable psychological examples.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Main Title Section -->
+            <header class="mb-10 md:mb-12 text-center fade-element" style="transition-delay: 0.1s;"> 
+                <h1 class="text-4xl md:text-6xl font-black gradient-text uppercase tracking-wider font-serif">Method of Equal Appearing Intervals</h1>
+                <p class="text-xl text-secondary mt-4 font-serif italic">Quantifying Subjective Attitudes</p>
+            </header>
+
+             <!-- Embedded Cloudinary Video -->
+             <div class="video-wrapper fade-element" style="transition-delay: 0.15s;">
+               <video id="infographic-player" class="infographic-video" controls preload="metadata" playsinline>
+                 <source src="https://res.cloudinary.com/dfkdbpuyx/video/upload/v1761644396/What_is_thurstone_scale_in_research_Meaning_with_example_vyf0mz.mp4" type="video/mp4">
+                 Your browser does not support the video tag.
+               </video>
+               
+               <div id="play-overlay" class="play-overlay">
+                   <svg class="play-icon" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path>
+                   </svg>
+               </div>
+             </div>
+
+            <!-- Introduction Section -->
+            <section id="thurstone-introduction" class="mt-20 md:mt-24 mb-20 md:mb-24 space-y-8 relative fade-element" style="transition-delay: 0.2s;"> 
+                 <div class="absolute -top-10 -left-20 w-40 h-40 bg-peach opacity-30 rounded-full filter blur-xl z-[-1]"></div>
+                 <div class="absolute -bottom-10 -right-20 w-48 h-48 bg-amber opacity-20 rounded-full filter blur-xl z-[-1]"></div>
+
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold text-primary mb-4 font-serif"><span class="text-4xl mr-2">🤔</span>The Challenge of Measurement</h2>
+                    <p class="text-lg leading-relaxed max-w-3xl mx-auto">
+                        Measuring subjective psychological constructs like attitudes, opinions, and beliefs presents a significant challenge. Unlike physical properties (height, weight), attitudes are internal, intangible, and lack objective units. We can't place a "ruler" against an opinion. Simple "yes/no" or "agree/disagree" questions lack nuance – <strong class="text-muted">Example:</strong> they treat someone passionately supporting environmental policies the same as someone mildly supportive. This challenge of <strong class="text-muted">"quantifying the unquantifiable"</strong> was central to early 20th-century psychology's push to become a rigorous, quantitative science like physics.
+                    </p>
+                </div>
+                
+                <div class="bg-light p-8 rounded-lg shadow-md relative mt-12">
+                     <span class="absolute -top-5 -left-5 text-6xl opacity-20">💡</span>
+                    <h3 class="text-2xl font-bold text-muted mb-4 font-serif">Thurstone's Solution: The Attitudinal "Ruler"</h3>
+                    <p class="text-base leading-relaxed mb-4">
+                        In the 1920s, psychologist Louis Leon Thurstone developed this pioneering and scientific solution, moving far beyond simple polls or basic rankings. His goal: create a measurement tool with the same properties as a ruler or thermometer.
+                    </p>
+                     <blockquote class="border-l-4 border-accent pl-4 italic text-lg text-gray-700 my-6">
+                        "The core principle... is to meticulously create this 'ruler.' Just like a physical ruler has equal intervals (inches or centimeters) that allow for meaningful comparison (e.g., the difference between 2 and 4 inches is the same as the difference between 6 and 8 inches), this method uses a rigorous, judge-based process to develop a set of statements whose positions on an attitude continuum are mathematically spaced at equal intervals."
+                    </blockquote>
+                    <p class="text-base leading-relaxed">
+                        Its most innovative and defining feature lies in using a separate panel of impartial <strong class="text-primary">"judges"</strong> to <strong class="text-primary">calibrate</strong> the scale before it's given to actual research participants. This crucial <strong class="text-muted">calibration phase</strong> separates tool creation from the act of measurement itself, adding a profound layer of objectivity.
+                    </p>
+                </div>
+            </section>
+            
+             <!-- Smooth Gradient Divider -->
+             <div class="my-20 md:my-24 fade-element" style="transition-delay: 0.3s;"> 
+                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-peach-30 via-[#F8AD9D]/30 to-transparent blur-sm"></div> 
+             </div>
+
+            <!-- Steps Section -->
+            <section id="thurstone-steps" class="mb-20 md:mb-24 fade-element" style="transition-delay: 0.4s;"> 
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold gradient-text mb-2 font-serif">a) The Construction Journey <span class="text-4xl ml-2">🗺️</span></h2>
+                    <p class="text-lg text-muted mt-1 italic">An intricate, multi-stage process requiring planning, methodological rigor, and detailed statistical analysis.</p>
+                </div>
+
+                <div class="space-y-16 relative">
+                     
+                     <div class="absolute left-6 top-10 bottom-10 w-1 bg-gradient-to-b from-accent via-secondary to-rose opacity-30 rounded-full z-[-1] hidden md:block"></div>
+
+                    
+                    <div class="flex flex-col md:flex-row items-start md:space-x-8 relative pl-12 md:pl-0 fade-element"> 
+                        <div class="absolute left-0 md:left-auto md:relative mb-4 md:mb-0">
+                           <span class="flex items-center justify-center w-12 h-12 bg-accent rounded-full text-white font-bold text-xl shadow-lg">1</span>
+                        </div>
+                        <div class="bg-light rounded-lg shadow-md p-6 flex-1">
+                            <h3 class="text-xl font-bold text-muted mb-3 font-serif"><span class="text-2xl mr-2">🎯</span>Define Focus & Collect Statements</h3>
+                            <p class="text-sm leading-relaxed mb-3">First, clearly define the <strong class="text-primary">unidimensional attitude</strong>. Key assumption! Scale measures one thing only. <strong class="text-muted">Example:</strong> "Attitude towards statistics courses" (unidimensional) vs. "Attitude towards university" (multidimensional – includes courses, social life, admin, etc.). A Thurstone scale is like a ruler for one specific dimension.</p>
+                            <p class="text-sm leading-relaxed mb-3">Generate 80-100+ statements (from literature, interviews) covering the full spectrum:</p>
+                             <ul class="space-y-1 text-xs ml-4 mb-3">
+                                <li>😡 <strong class="text-secondary">Extremely Unfavorable:</strong> "Statistics is pointless and should be removed from the curriculum."</li>
+                                <li>😐 <strong class="text-gray-500">Neutral:</strong> "Statistics courses have pros and cons for psychology students."</li>
+                                <li>🥰 <strong class="text-success">Extremely Favorable:</strong> "A strong grasp of statistics is essential for any psychologist."</li>
+                            </ul>
+                             <div class="mt-4 bg-[#FFF8F0] p-3 rounded border-l-4 border-rose text-xs">
+                                <strong class="text-rose">Watch out!</strong> Eliminate ambiguous or "double-barreled" items (e.g., "Statistics is hard but useful"). Judges won't know how to score these, leading to high disagreement (IQR) and guaranteed removal.
+                            </div>
+                        </div>
+                    </div>
+
+                    
+                     <div class="flex flex-col md:flex-row-reverse items-start md:space-x-8 md:space-x-reverse relative pl-12 md:pl-0 fade-element">
+                         <div class="absolute left-0 md:right-0 md:left-auto md:relative mb-4 md:mb-0">
+                           <span class="flex items-center justify-center w-12 h-12 bg-accent rounded-full text-white font-bold text-xl shadow-lg">2</span>
+                        </div>
+                        <div class="bg-light rounded-lg shadow-md p-6 flex-1">
+                            <h3 class="text-xl font-bold text-muted mb-3 font-serif"><span class="text-2xl mr-2">🧑‍⚖️</span>The Judging Phase</h3>
+                            <p class="text-sm leading-relaxed">Recruit 50-300 judges (ideally representative, but role is calibration). Task: act as <strong class="text-primary">objective calibrators</strong>, not sharing personal opinions. <strong class="text-muted">Example:</strong> A judge who hates statistics must still objectively rate the intensity of a pro-statistics statement, not rate it low because they disagree.</p>
+                             <blockquote class="border-l-4 border-secondary pl-3 italic text-xs text-gray-600 my-3">"Like art experts valuing a painting, not liking it."</blockquote>
+                            <p class="text-sm leading-relaxed">Give judges randomized statements. Sort into 11 categories (1=Most Unfavorable, 6=Neutral, 11=Most Favorable) based on the <strong class="text-primary">intensity expressed by the statement</strong>. Demanding cognitive task.</p>
+                        </div>
+                    </div>
+                    
+                     
+                    <div class="flex flex-col md:flex-row items-start md:space-x-8 relative pl-12 md:pl-0 fade-element">
+                         <div class="absolute left-0 md:left-auto md:relative mb-4 md:mb-0">
+                           <span class="flex items-center justify-center w-12 h-12 bg-accent rounded-full text-white font-bold text-xl shadow-lg">3</span>
+                        </div>
+                        <div class="bg-light rounded-lg shadow-md p-6 flex-1">
+                            <h3 class="text-xl font-bold text-muted mb-3 font-serif"><span class="text-2xl mr-2">📊</span>Statistical Analysis & Item Selection</h3>
+                            <p class="text-sm leading-relaxed mb-3">Calculate for each statement:</p>
+                             <ul class="space-y-2 text-xs ml-4">
+                                <li><strong class="text-primary">Median (Scale Value):</strong> 50th percentile of judges' ratings. Becomes final scale value. Robust to outliers – <strong class="text-muted">Example:</strong> for ratings [2, 3, 3, 4, 10], the outlier '10' pulls the mean to 4.4, but the Median stays at 3, a more stable representation.</li>
+                                <li><strong class="text-primary">IQR (Interquartile Range):</strong> Measures consensus/variability. <strong class="text-muted">Low IQR</strong> = Tightly clustered scores [2,2,3,3,3] = Good (✅ Keep). <strong class="text-muted">High IQR</strong> = Scores "all over the map" [1,3,5,8,11] = Bad, statement confusing (❌ Discard).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                     
+                    <div class="flex flex-col md:flex-row-reverse items-start md:space-x-8 md:space-x-reverse relative pl-12 md:pl-0 fade-element">
+                         <div class="absolute left-0 md:right-0 md:left-auto md:relative mb-4 md:mb-0">
+                           <span class="flex items-center justify-center w-12 h-12 bg-accent rounded-full text-white font-bold text-xl shadow-lg">4</span>
+                        </div>
+                        <div class="bg-light rounded-lg shadow-md p-6 flex-1">
+                            <h3 class="text-xl font-bold text-muted mb-3 font-serif"><span class="text-2xl mr-2">⚖️</span>Creating the Final Scale</h3>
+                            <p class="text-sm leading-relaxed">Select 15-25 best items via careful balancing act based on two criteria:</p>
+                             <ul class="space-y-1 text-xs ml-4 mb-3">
+                                 <li>1. <strong class="text-primary">Low IQR:</strong> Retain only reliable "markers" with high judge agreement.</li>
+                                 <li>2. <strong class="text-primary">Even Distribution:</strong> Ensure chosen items spread evenly across the 1-11 attitude continuum (e.g., scale values like 1.2, 1.9, 2.8, 4.1, 5.0, 5.9, 7.0, 8.2, 9.1, 10.3, etc.) for a complete "ruler".</li>
+                             </ul>
+                             <p class="text-xs italic text-gray-600">If there's a "gap" (e.g., no good, low-IQR items between 7.0 and 8.0), the ruler is "missing" its 7.5 mark and can't measure accurately there. Must go back and write more statements to fill it (iterative process).</p>
+                        </div>
+                    </div>
+                    
+                     
+                     <div class="flex flex-col md:flex-row items-start md:space-x-8 relative pl-12 md:pl-0 fade-element">
+                         <div class="absolute left-0 md:left-auto md:relative mb-4 md:mb-0">
+                           <span class="flex items-center justify-center w-12 h-12 bg-accent rounded-full text-white font-bold text-xl shadow-lg">5</span>
+                        </div>
+                        <div class="bg-light rounded-lg shadow-md p-6 flex-1">
+                            <h3 class="text-xl font-bold text-muted mb-3 font-serif"><span class="text-2xl mr-2">✍️</span>Administering the Scale</h3>
+                            <p class="text-sm leading-relaxed mb-3">Present final selected statements in random order (prevents order effects) to research participants. Scale values are not shown. Participants simply <strong class="text-primary">check all statements they personally agree with</strong>.</p>
+                            <p class="text-sm leading-relaxed mb-3">Participant's final attitude score = Average (or Median) of the scale values of all statements they endorsed. <strong class="text-muted">Research Use Example:</strong> Compare average scores between different groups (e.g., students before vs. after a statistics workshop).</p>
+                            <div class="mt-4 bg-[#FFF8F0] p-3 rounded border-t-4 border-secondary text-xs text-center font-mono">
+                                Example: Respondent agrees with statements valued [8.1, 8.9, 9.5].<br>
+                                Final Score = (8.1 + 8.9 + 9.5) / 3 = 8.83 (Places them precisely on 1-11 continuum as highly favorable).
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Interactive Thurstone Scale Section -->
+            <section id="thurstone-interactive-example" class="mb-20 md:mb-24 fade-element">
+                 <div class="text-center mb-10">
+                     <h2 class="text-3xl font-bold gradient-text mb-2 font-serif">Try It Out: Example Scale <span class="text-4xl ml-2">🖱️</span></h2>
+                    <p class="text-lg text-muted mt-1 italic">Check the statements you agree with regarding Online Learning.</p>
+                 </div>
+
+                 <div class="thurstone-scale-container fade-element">
+                     <form id="thurstone-form">
+                         <p class="text-sm text-center mb-4 text-muted">Instructions: Check all statements below that reflect your personal attitude towards online learning.</p>
+                         <div class="space-y-2">
+                             
+                             <div class="thurstone-item">
+                                 <input type="checkbox" id="item1" data-value="1.8">
+                                 <label for="item1">Online learning feels isolating and disconnected.</label>
+                             </div>
+                              <div class="thurstone-item">
+                                 <input type="checkbox" id="item2" data-value="3.5">
+                                 <label for="item2">It's harder to stay motivated in online classes.</label>
+                             </div>
+                             <div class="thurstone-item">
+                                 <input type="checkbox" id="item3" data-value="5.1">
+                                 <label for="item3">The flexibility of online learning is convenient, but engagement suffers.</label>
+                             </div>
+                              <div class="thurstone-item">
+                                 <input type="checkbox" id="item4" data-value="6.2">
+                                 <label for="item4">Online learning has both significant advantages and disadvantages.</label>
+                             </div>
+                              <div class="thurstone-item">
+                                 <input type="checkbox" id="item5" data-value="7.9">
+                                 <label for="item5">Being able to rewatch online lectures helps understanding.</label>
+                             </div>
+                             <div class="thurstone-item">
+                                 <input type="checkbox" id="item6" data-value="9.4">
+                                 <label for="item6">Online learning allows me to effectively balance studies with other life commitments.</label>
+                             </div>
+                              <div class="thurstone-item">
+                                 <input type="checkbox" id="item7" data-value="10.7">
+                                 <label for="item7">Online learning provides an excellent and flexible educational experience.</label>
+                             </div>
+
+                         </div>
+                     </form>
+                      <div class="text-center">
+                           <button id="thurstone-results-button" class="results-button">Show My Score</button>
+                           <p id="thurstone-error" class="text-secondary text-sm mt-2 hidden">Please check at least one statement.</p> 
+                      </div>
+
+                       <div id="thurstone-results-panel" class="fade-element">
+                            <h3 class="text-xl font-bold text-center mb-4 font-serif text-primary">Your Thurstone Score</h3>
+                            <div class="text-center bg-light p-4 rounded-lg mb-4">
+                                 <p class="text-sm font-semibold text-muted">Median Scale Value of Agreed Statements:</p>
+                                 <p id="thurstone-score" class="text-4xl font-bold text-primary my-2">-</p>
+                                 <p id="thurstone-interpretation" class="text-sm italic text-muted"></p>
+                            </div>
+                             <p class="text-xs text-center text-gray-500 italic mt-6">
+                                Disclaimer: The results shown here are for illustrative purposes only using example statements and pre-assigned values. They do not represent validated research data or a clinical assessment. Real Thurstone scales require rigorous development.
+                            </p>
+                       </div>
+                 </div>
+            </section>
+
+             <!-- Smooth Gradient Divider -->
+            <div class="my-20 md:my-24 fade-element"> 
+                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-peach-30 via-[#F8AD9D]/30 to-transparent blur-sm"></div> 
+             </div>
+
+            <!-- Advantages Section -->
+            <section id="thurstone-advantages" class="mb-20 md:mb-24 fade-element"> 
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold gradient-text mb-2 font-serif">b) Assumptions & Advantages <span class="text-4xl ml-2">🌟</span></h2>
+                    <p class="text-lg text-muted mt-1 italic">Built on specific assumptions, yielding key strengths.</p>
+                </div>
+
+                <div class="space-y-12">
+                    
+                    <div class="bg-light p-8 rounded-lg shadow-md relative fade-element">
+                         <span class="absolute -top-4 -left-4 text-5xl opacity-30">🤔</span>
+                        <h3 class="text-2xl font-bold text-muted mb-4 font-serif">Core Assumptions</h3>
+                        <ul class="space-y-3 text-base leading-relaxed">
+                            <li class="flex items-start"><span class="text-xl text-accent mr-3 mt-1">📏</span><span><strong class="text-primary">Psychological Continuum:</strong> Assumes the attitude exists along a single line (unidimensional). If the attitude is complex with multiple facets (like 'university experience'), the scale won't work correctly. <strong class="text-muted">Example:</strong> A score of "6" might mean truly neutral, or it could hide conflicting feelings (loving classes but hating the social life).</span></li> 
+                            <li class="flex items-start"><span class="text-xl text-accent mr-3 mt-1">⚖️</span><span><strong class="text-primary">Equal-Appearing Intervals:</strong> The big assumption. Thurstone believed judges could intuitively place statements so the psychological "gaps" between categories (1-2, 2-3, ... 10-11) feel equal. This justifies treating the final scores as interval data, allowing math like averaging.</span></li> 
+                        </ul>
+                    </div>
+
+                    
+                    <div class="bg-white p-8 rounded-lg shadow-lg relative border-l-4 border-primary fade-element">
+                         <span class="absolute -top-4 right-4 text-5xl opacity-20">⏱️</span>
+                        <h3 class="text-2xl font-bold text-primary mb-4 font-serif">Advantage: High-Quality Interval Data</h3>
+                        <p class="text-base leading-relaxed mb-4">This is the main goal and strength. While Likert scales give <strong class="text-muted">ordinal</strong> data (rankings, like 1st/2nd/3rd place in a race – you know the order but not the time difference), Thurstone aims for <strong class="text-muted">interval</strong> data (like race times – you know the order *and* the exact time difference between runners).</p>
+                        <p class="text-base leading-relaxed font-semibold text-primary">Implication:</p>
+                        <p class="text-base leading-relaxed">Interval data allows more powerful math. You can meaningfully calculate averages, standard deviations, and see *how much* an attitude changed. <strong class="text-muted">Example:</strong> If a group's average score on "Anxiety about Public Speaking" decreases from 7.0 to 4.0 after a workshop, you can confidently say their anxiety reduced by 3.0 points on the scale. This precise claim is harder to justify with Likert data.</p>
+                    </div>
+
+                    
+                     <div class="bg-white p-8 rounded-lg shadow-lg relative border-l-4 border-primary fade-element">
+                         <span class="absolute -bottom-4 left-4 text-5xl opacity-20">🛡️</span>
+                        <h3 class="text-2xl font-bold text-primary mb-4 font-serif">Advantage: Objectivity in Construction</h3>
+                        <p class="text-base leading-relaxed">The numerical value (meaning) of each statement is set by the independent judges during calibration, *before* any participant takes the scale. This separates the tool creation from its use. Unlike Likert, where the meaning of "Agree" can vary slightly person-to-person, the Thurstone scale value (e.g., 8.83) is fixed externally.</p>
+                        <blockquote class="mt-4 bg-[#FFF8F0] p-4 rounded text-sm italic border-l-2 border-accent text-gray-600">"This makes it a more standardized measure, like defining 'one kilogram' using a specific platinum weight in France, rather than letting everyone decide what a kilogram feels like."</blockquote>
+                    </div>
+
+                    
+                     <div class="bg-white p-8 rounded-lg shadow-lg relative border-l-4 border-primary fade-element">
+                         <span class="absolute top-4 -right-4 text-5xl opacity-20 transform rotate-12">🎭</span>
+                        <h3 class="text-2xl font-bold text-primary mb-4 font-serif">Advantage: Captures Attitude Nuance & Ambivalence</h3>
+                        <p class="text-base leading-relaxed mb-4">Because people check *all* statements they agree with, the pattern reveals more than just a single score. It can distinguish between someone genuinely neutral and someone holding conflicting strong opinions.</p>
+                        <div class="flex flex-col sm:flex-row gap-4 mt-4 text-xs">
+                            <div class="bg-light p-3 rounded flex-1">
+                                <p class="font-semibold text-muted">Example: Truly Neutral Student (Median Score ≈ 6.0)</p>
+                                <p class="font-mono text-gray-600">Might only check statements valued around 6.0 (e.g., [5.9, 6.2])</p>
+                            </div>
+                            <div class="bg-light p-3 rounded flex-1 border-l-4 border-rose"> 
+                                <p class="font-semibold text-rose">Example: Ambivalent Student (Median Score ≈ 6.0)</p> 
+                                <p class="font-mono text-gray-600">Might check statements valued [1.5 (hates it), 6.0 (neutral aspect), 10.8 (loves it)] - the median might still be around 6.0, but the pattern shows conflict.</p>
+                            </div>
+                        </div>
+                         <p class="text-sm leading-relaxed mt-4">This provides a richer picture of the attitude's structure, which simpler scales often miss.</p>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Smooth Gradient Divider -->
+             <div class="my-20 md:my-24 fade-element"> 
+                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-peach-30 via-[#F8AD9D]/30 to-transparent blur-sm"></div> 
+             </div>
+
+            <!-- Limitations Section -->
+            <section id="thurstone-limitations" class="mb-20 md:mb-24 fade-element"> 
+                <div class="text-center mb-16">
+                     <h2 class="text-3xl font-bold gradient-text mb-2 font-serif">c) Critical Evaluation & Limitations <span class="text-4xl ml-2">⚠️</span></h2>
+                    <p class="text-lg text-muted mt-1 italic">Despite theoretical elegance, significant practical drawbacks limit use.</p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto space-y-10">
+                    
+                    <div class="bg-warning rounded-lg p-6 flex items-start border-l-4 border-secondary shadow-sm fade-element">
+                        <span class="text-3xl mr-4 text-secondary mt-1">🧑‍⚖️</span>
+                        <div>
+                            <h3 class="font-bold text-secondary text-lg mb-1">1. Judge Bias Concerns</h3>
+                            <p class="text-sm leading-relaxed mb-2">The idea of perfectly objective judges is questionable. Judges' own strong attitudes can subtly influence where they place statements, due to psychological effects like <strong class="text-rose">assimilation-contrast</strong>.</p>
+                            <p class="text-xs leading-relaxed mb-2"><strong class="font-semibold">Psychological Example:</strong> Imagine judges rating statements about a controversial new campus policy. A judge who *strongly opposes* the policy (their own attitude "anchor" is very low, say 2.0) might perceive a mildly negative statement (objectively maybe a 3.5) as being closer to their own view (<strong class="text-rose">Assimilation</strong>, sorting it as 2.5). Conversely, they might see a neutral statement (6.0) as being much further away and more positive than it is (<strong class="text-rose">Contrast</strong>, sorting it as 8.0).</p>
+                            <p class="text-sm font-semibold text-secondary">Implication: If judges are biased, the resulting scale isn't truly objective. The "intervals" on the ruler get warped – scrunched near the judges' anchors and stretched far away – harming validity.</p> 
+                        </div>
+                    </div>
+                     
+                     <div class="bg-warning rounded-lg p-6 flex items-start border-l-4 border-secondary shadow-sm fade-element">
+                        <span class="text-3xl mr-4 text-secondary mt-1">💸</span>
+                        <div>
+                            <h3 class="font-bold text-secondary text-lg mb-1">2. Enormous Time & Resource Cost</h3>
+                            <p class="text-sm leading-relaxed mb-2">This is the biggest practical hurdle. Creating a Thurstone scale is a huge undertaking:</p>
+                             <ul class="list-disc list-outside pl-5 space-y-1 text-xs mb-2">
+                                 <li>Generating 100+ high-quality, unambiguous statements takes significant effort.</li>
+                                 <li>Recruiting, instructing, and possibly compensating hundreds of judges is costly and time-consuming.</li>
+                                 <li>Calculating medians and IQRs for every statement requires careful statistical work.</li>
+                             </ul>
+                            <p class="text-sm font-semibold text-secondary">Implication: The entire process can easily take months. In contrast, a basic Likert scale can be drafted in an afternoon. This makes Thurstone impractical for many (e.g., student projects, rapid business surveys). The high cost often outweighs the benefit of slightly more precise data.</p> 
+                        </div>
+                    </div>
+                    
+                    <div class="bg-warning rounded-lg p-6 flex items-start border-l-4 border-secondary shadow-sm fade-element">
+                        <span class="text-3xl mr-4 text-secondary mt-1">⏳</span>
+                        <div>
+                            <h3 class="font-bold text-secondary text-lg mb-1">3. Static Nature of Scales</h3>
+                            <p class="text-sm leading-relaxed mb-2">Once created, the scale values are fixed. But attitudes, social norms, and even the emotional weight of words change over time.</p>
+                             <p class="text-xs leading-relaxed mb-2"><strong class="font-semibold">Psychological Example 1 (Mental Health):</strong> A scale from the 1980s might include "People with mental health issues are dangerous." Judges back then might have rated it as maybe 3.5 (unfavorable). Today, due to increased awareness, judges would likely rate it much lower, perhaps 1.2 (extremely unfavorable).</p>
+                             <p class="text-xs leading-relaxed mb-2"><strong class="font-semibold">Psychological Example 2 (Social Media):</strong> A 2005 scale about "MySpace" would contain statements whose perceived intensity is very different today.</p>
+                            <p class="text-sm font-semibold text-secondary">Implication: An old Thurstone scale loses validity (<strong class="text-rose">construct validity decay</strong>). It no longer accurately measures the attitude as understood today. To update it, the entire expensive construction process must be repeated.</p> 
+                        </div>
+                    </div>
+                     
+                     <div class="bg-warning rounded-lg p-6 flex items-start border-l-4 border-secondary shadow-sm fade-element">
+                        <span class="text-3xl mr-4 text-secondary mt-1">🧠</span>
+                        <div>
+                            <h3 class="font-bold text-secondary text-lg mb-1">4. Complexity & Fatigue</h3>
+                            <p class="text-sm leading-relaxed mb-2">Requires researchers with good statistical skills. For participants, reading and evaluating 20-25 distinct statements to decide agreement takes more mental effort and time than a typical 5-item Likert scale.</p>
+                            <p class="text-sm font-semibold text-secondary">Implication: Can lead to <strong class="text-rose">"participant fatigue."</strong> People might stop reading carefully and just check boxes randomly or based on heuristics, introducing error and reducing the reliability the method aims for. Higher potential for survey drop-out.</p> 
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Smooth Gradient Divider -->
+             <div class="my-20 md:my-24 fade-element"> 
+                 <div class="h-1 w-full bg-gradient-to-r from-transparent via-peach-30 via-[#F8AD9D]/30 to-transparent blur-sm"></div> 
+             </div>
+
+            <!-- Conclusion Section -->
+            <section id="thurstone-conclusion" class="mb-16 md:mb-20 text-center fade-element"> 
+                <h2 class="text-3xl font-bold gradient-text mb-6 font-serif">Conclusion: A Foundational Pillar <span class="text-4xl ml-2">🏛️</span></h2>
+                <div class="max-w-3xl mx-auto bg-white p-8 rounded-lg shadow-lg relative">
+                     <span class="absolute top-4 right-4 text-4xl opacity-10">💡</span>
+                    <p class="text-lg leading-relaxed mb-6">
+                        Thurstone's Method of Equal-Appearing Intervals represented a major leap forward in psychometrics. It provided a theoretically sound way to create scales aiming for interval-level measurement of subjective attitudes, boosting psychology's scientific aspirations. Its key achievement is this pursuit of a truly quantitative "ruler" for the mind, offering precision beyond simpler ranking scales.
+                    </p>
+                    <div class="mt-6 bg-light rounded-lg p-6 border-l-4 border-accent text-left"> 
+                        <blockquote class="italic text-base leading-relaxed">
+                            <p class="mb-4">However, the sheer difficulty, cost, time, and potential biases involved in its construction mean it's rarely used today. It highlights a fundamental tension in measurement between achieving theoretical <strong class="text-muted">methodological rigor</strong> and ensuring <strong class="text-muted">practical feasibility</strong>.</p>
+                            <p>While simpler methods like Likert scales dominate practice, the core ideas pioneered by Thurstone – careful item calibration based on judges or data, and conceptualizing attitudes on a continuum – remain influential. They form the intellectual bedrock for modern, sophisticated techniques like <strong class="text-muted">Item Response Theory (IRT)</strong>, used in major standardized tests. Thurstone's method is thus best seen as a landmark achievement and a theoretical "gold standard," even if its practical application is limited.</p>
+                            
+                            <h4 class="font-semibold text-gray-700 mt-6 mb-2 text-sm not-italic">References</h4>
+                            <div class="text-xs not-italic space-y-1 text-gray-600">
+                                <p>Thurstone, L. L. (1928). Attitudes can be measured. <em>American Journal of Sociology</em>, 33(4), 529-554.</p>
+                                <p>Likert, R. (1932). A technique for the measurement of attitudes. <em>Archives of Psychology</em>, 140, 1-55.</p>
+                                <p>Edwards, A. L. (1957). <em>Techniques of attitude scale construction</em>. Appleton-Century-Crofts.</p>
+                            </div>
+                        </blockquote>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- JavaScript for Scroll Animation, Video Overlay & Thurstone Scale -->
+    <script>
+        // Scroll Animation Logic
+        const fadeElements = document.querySelectorAll('.fade-element');
+        const observerOptions = { threshold: 0.1 }; 
+        const scrollObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              scrollObserver.unobserve(entry.target); 
+            }
+          });
+        }, observerOptions);
+        fadeElements.forEach(el => scrollObserver.observe(el));
+
+        // Video Overlay Logic
+        const videoPlayer = document.getElementById('infographic-player');
+        const playOverlay = document.getElementById('play-overlay');
+
+        if (videoPlayer && playOverlay) {
+            const hideOverlay = () => playOverlay.classList.add('hidden');
+            const showOverlay = () => playOverlay.classList.remove('hidden');
+            playOverlay.addEventListener('click', () => videoPlayer.play());
+            videoPlayer.addEventListener('play', hideOverlay);
+            videoPlayer.addEventListener('playing', hideOverlay); 
+            videoPlayer.addEventListener('pause', showOverlay);
+            videoPlayer.addEventListener('ended', showOverlay);
+            videoPlayer.addEventListener('loadedmetadata', () => { if(videoPlayer.paused) { showOverlay(); } });
+        }
+        
+        // --- Thurstone Scale Interaction Logic ---
+        const thurstoneForm = document.getElementById('thurstone-form');
+        const thurstoneButton = document.getElementById('thurstone-results-button');
+        const thurstoneResultsPanel = document.getElementById('thurstone-results-panel');
+        const thurstoneError = document.getElementById('thurstone-error');
+        const thurstoneScoreEl = document.getElementById('thurstone-score');
+        const thurstoneInterpretationEl = document.getElementById('thurstone-interpretation');
+
+        if (thurstoneForm && thurstoneButton && thurstoneResultsPanel) {
+             thurstoneButton.addEventListener('click', () => {
+                 if (thurstoneResultsPanel.classList.contains('visible')) {
+                     thurstoneResultsPanel.classList.remove('visible');
+                     thurstoneButton.textContent = 'Show My Score';
+                     thurstoneError.classList.add('hidden');
+                 } else {
+                     calculateAndShowThurstoneScore();
+                 }
+             });
+
+             // Add event listener for live updates
+             thurstoneForm.addEventListener('change', () => {
+                 if (thurstoneResultsPanel.classList.contains('visible')) {
+                    calculateAndShowThurstoneScore(false); // Update without changing button text
+                 }
+             });
+        }
+
+        function calculateAndShowThurstoneScore(toggleButtonText = true) {
+            const checkedBoxes = thurstoneForm.querySelectorAll('input[type="checkbox"]:checked');
+            const values = [];
+            
+            checkedBoxes.forEach(box => {
+                values.push(parseFloat(box.dataset.value));
+            });
+
+            if (toggleButtonText && values.length === 0) {
+                 thurstoneError.classList.remove('hidden');
+                 thurstoneResultsPanel.classList.remove('visible');
+                 thurstoneButton.textContent = 'Show My Score';
+                 return;
+            }
+             if (!toggleButtonText && values.length === 0) {
+                 thurstoneResultsPanel.classList.remove('visible');
+                 thurstoneButton.textContent = 'Show My Score';
+                 thurstoneError.classList.remove('hidden');
+                 thurstoneScoreEl.textContent = '-'; // Reset display
+                 thurstoneInterpretationEl.textContent = 'Please check at least one statement.'; // Give feedback
+                 return;
+             }
+
+            thurstoneError.classList.add('hidden');
+
+            // Calculate Median
+            values.sort((a, b) => a - b); 
+            let median;
+            const mid = Math.floor(values.length / 2);
+            if (values.length % 2 === 0) {
+                median = (values[mid - 1] + values[mid]) / 2;
+            } else {
+                median = values[mid];
+            }
+            const score = median.toFixed(1); 
+
+            // Update display
+            thurstoneScoreEl.textContent = score;
+
+            // --- NEW More Detailed Interpretation ---
+            let interpretation = `A median score of ${score} on this 1-11 scale suggests an attitude towards online learning that is `;
+            const scoreNum = parseFloat(score);
+            // Define ranges more clearly
+            if (scoreNum >= 9.5) interpretation += "<strong class='text-success'>very favorable</strong>. You seem to agree mostly with statements expressing strong positivity.";
+            else if (scoreNum >= 7.5) interpretation += "<strong class='text-success'>favorable</strong>. You likely agree with statements highlighting significant benefits.";
+            else if (scoreNum >= 5.5) interpretation += "<strong class='text-neutral-grey'>generally neutral, perhaps slightly favorable</strong>. Your agreement might center around balanced or mildly positive statements.";
+             else if (scoreNum >= 4.5) interpretation += "<strong class='text-neutral-grey'>generally neutral, perhaps slightly unfavorable</strong>. Your agreement might center around balanced or mildly negative statements.";
+            else if (scoreNum >= 2.5) interpretation += "<strong class='text-secondary'>unfavorable</strong>. You likely agree with statements pointing out clear drawbacks.";
+            else interpretation += "<strong class='text-secondary'>very unfavorable</strong>. You seem to agree mostly with statements expressing strong negativity.";
+            
+            thurstoneInterpretationEl.innerHTML = interpretation; // Use innerHTML to render strong tags
+            
+             // Show panel and update button text only if triggered by button click
+             if (toggleButtonText) { 
+                thurstoneResultsPanel.classList.add('visible');
+                thurstoneButton.textContent = 'Hide Score';
+             }
+        }
+        
+    </script>
+    
+
+</body>
+</html>
+
